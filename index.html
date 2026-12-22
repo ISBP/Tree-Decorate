@@ -18,13 +18,48 @@
   <h1>Send me messages!</h1>
   <p id="count">0 gifts!</p>
   <p id="hint" hidden>tap the tree where you want your gift!</p>
-  <script src="js/app.js"></script>
+
+  <dialog id="writeBox">
+    <form id="form">
+      <h2>gimme gift >:]</h2>
+
+      <p>pick a gift:</p>
+      <div id="picker">
+        <label><input type="radio" name="ornament" value="ornament1.png" checked><img src="img/ornament1.png" alt="Ornament 1"></label>
+        <label><input type="radio" name="ornament" value="ornament2.png"><img src="img/ornament2.png" alt="Ornament 2"></label>
+        <label><input type="radio" name="ornament" value="ornament3.png"><img src="img/ornament3.png" alt="Ornament 3"></label>
+        <label><input type="radio" name="ornament" value="ornament4.png"><img src="img/ornament4.png" alt="Ornament 4"></label>
+      </div>
+
+      <label for="nameInput">Your name</label>
+      <input id="nameInput" type="text" maxlength="30" required>
+
+      <label for="messageInput">Your message</label>
+      <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+      <p class="note">everyone who visits this page can read your message!!</p>
+
+      <button type="submit">Hang an ornament on tree! :D</button>
+      <button type="button" id="formCancel" class="outline">cancel</button>
+
+
+    </form>
+  </dialog>
+  <dialog id="readBox">
+    <img id="readOrnament" alt="" width="80">
+    <p id="readMessage"></p>
+    <p id="readName" class="note"></p>
+    <button id="closeButton" class="outline">close</button>
+  </dialog>
   <div id="tree">
     <img id="treeImage" src="img/tree.png" alt="Christmas tree">
   </div>
-  <button id="hangButton">leave me a note!</button>
-  <button id="cancelButton" class="outline" hidden>cancel :[</button>
+  <button id="hangButton">Leave a note!</button>
+  <button id="cancelButton" class="outline" hidden>cancel D:</button>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>

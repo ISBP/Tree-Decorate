@@ -9,21 +9,20 @@
   <meta name="description" content="">
 
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.ico" sizes="any">
 </head>
 
 <body>
 
-  <!-- Add your site or application content here -->
   <h1>Send me messages!</h1>
   <p id="count">0 gifts!</p>
-  <p id="hint" hidden>tap the tree where you want your gift!</p>
+  <p id="hint" hidden>Tap on the tree where you want your ornament!</p>
 
   <dialog id="writeBox">
     <form id="form">
-      <h2>gimme gift >:]</h2>
+      <h2>Hang an ornament!!</h2>
 
-      <p>pick a gift:</p>
+      <p>Pick an Ornament:</p>
       <div id="picker">
         <label><input type="radio" name="ornament" value="ornament1.png" checked><img src="img/ornament1.png" alt="Ornament 1"></label>
         <label><input type="radio" name="ornament" value="ornament2.png"><img src="img/ornament2.png" alt="Ornament 2"></label>
@@ -33,11 +32,14 @@
 
       <label for="nameInput">Your name</label>
       <input id="nameInput" type="text" maxlength="30" required>
-
+<br>
       <label for="messageInput">Your message</label>
       <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+<br>
+      <label for="slackInput" >Your Slack UserID (It'll show up on your note)</label>
+      <input id="slackInput" type="text" maxlength="30">
 
-      <p class="note">everyone who visits this page can read your message!!</p>
+      <p class="note">Everyone who visits this page can read your message!!<br>If you say something evil I will <b style="color: red">EXPLODE</b> you</p>
 
       <button type="submit">Hang an ornament on tree! :D</button>
       <button type="button" id="formCancel" class="outline">cancel</button>
@@ -46,7 +48,7 @@
     </form>
   </dialog>
   <dialog id="readBox">
-    <img id="readOrnament" alt="" width="80">
+    <img id="readOrnament" alt="" width="40">
     <p id="readMessage"></p>
     <p id="readName" class="note"></p>
     <button id="closeButton" class="outline">close</button>
@@ -54,8 +56,8 @@
   <div id="tree">
     <img id="treeImage" src="img/tree.png" alt="Christmas tree">
   </div>
-  <button id="hangButton">Leave a note!</button>
-  <button id="cancelButton" class="outline" hidden>cancel D:</button>
+  <button class="hangButton" id="hangButton">Leave a note!</button>
+  <button id="cancelButton" class="outline"  style="padding: 15px 32px; border-radius: 10px; border-color: lightgoldenrodyellow; cursor: pointer;" hidden>Cancel D: (EVIL)</button>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>

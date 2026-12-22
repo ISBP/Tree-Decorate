@@ -1,11 +1,89 @@
+@import "https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap";
+
 * {
   box-sizing: border-box;
+  font-family: "Balsamiq Sans", serif;
 }
 
+body{
+  background: #00224E;
+  color: white;
+  text-align: center;
+}
+/*Yes I stole this from W3Schools, how could you tell?*/
+#hangButton {
+  background-color: white;
+  border: none;
+  color: #00224E;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#hangButton:hover {
+  background-color: #001A38;
+  border: none;
+  color: lightgoldenrodyellow;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
 #tree {
   position: relative;
   width: fit-content;
   margin: 16px auto;
+}
+
+#writeBox{
+  background-color: #001A38;
+  color:lightyellow;
+  button{
+    background-color: white;
+    border: none;
+    color: #00224E;
+    padding: 7px 12px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  input[type=text] {
+    padding: 12px;
+    margin: 5px 0;
+    box-sizing: border-box;
+  }
+  button:hover {
+    background-color: #003367;
+    border: none;
+    color: lightgoldenrodyellow;
+    padding: 7px 12px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+}
+
+#readBox{
+  background-color: #001A38;
+  color:lightyellow;
+  a{
+    color: teal;
+  }
+  a:visited{
+    color: darkcyan;
+  }
 }
 
 #treeImage {

@@ -30,6 +30,7 @@ const cancelButton = document.getElementById("cancelButton");
 const writeBox = document.getElementById("writeBox");
 const form = document.getElementById("form");
 const nameInput = document.getElementById("nameInput");
+const slackInput = document.getElementById("slackInput");
 const messageInput = document.getElementById("messageInput");
 const formCancel = document.getElementById("formCancel");
 
@@ -54,21 +55,32 @@ function showOrnament(ornament) {
     image.style.top = ornament.y + "%";
 
     image.addEventListener("click", function () {
-        readOrnament.src = ornament.picture;
+        readOrnament.src = "img/" + ornament.picture;
         readMessage.textContent = ornament.message;
-        readName.textContent = "from " + ornament.name;
+        let slack = ornament.slack;
+        if(slack.includes("<") || slack.includes(">"))
+        {
+            slack = "This person tried to cross site script and instead they got this :("
+        }
+        if(slack !== "none")
+        {
+            readName.innerHTML = "From " + `<a href="https://hackclub.slack.com/team/${slack}">` +  ornament.name + "</a>";
+        }
+        else{
+            readName.textContent = "From " + ornament.name;
+
+        }
         readBox.showModal();
     });
 
     tree.appendChild(image);
 
     ornamentCount = ornamentCount + 1;
-    count.textContent = "ornaments: " + ornamentCount;
+    count.textContent = "Total Ornaments: " + ornamentCount;
 }
 
 
 notebook.on("child_added", function (snapshot) {
-    console.log("TEST" + snapshot.val().message)
     showOrnament(snapshot.val());
 });
 
@@ -107,10 +119,28 @@ tree.addEventListener("click", function (event) {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     const picture = form.querySelector("input[name='ornament']:checked").value;
-
+    let slackValue = slackInput.value.trim();
+    if(slackValue === "")
+    {
+        slackValue = "none";
+    }else{
+        if(slackValue.includes("<") || slackValue.includes(">"))
+        {
+            window.alert("Woah?! XSS!? That's not allowed :(");
+            while(true)
+            {
+                window.alert("shoo")
+            }
+        }
+        if(slackValue.charAt(0) !== 'U')
+        {
+            window.alert("Why are we lying, that isn't a slack ID :(")
+            slackValue = "none";
+        }
+    }
     notebook.push({
         name: nameInput.value.trim(),
-        slack: "hii",
+        slack: slackValue,
         message: messageInput.value.trim(),
         picture: picture,
         x: tapX,

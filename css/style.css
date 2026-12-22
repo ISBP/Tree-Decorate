@@ -1,0 +1,39 @@
+* {
+  box-sizing: border-box;
+}
+
+#tree {
+  position: relative;
+  width: fit-content;
+  margin: 16px auto;
+}
+
+#treeImage {
+  display: block;
+  width: 300px;
+  max-width: 80vw;
+  height: auto;
+}
+
+#tree.placing {
+  outline: 3px dashed gold;
+}
+
+.outline {
+  background: transparent;
+  color: inherit;
+}
+
+.ornament {
+  position: absolute;
+  width: 10%;
+  transform: translate(-50%, -50%);
+}
+
+.ornament:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+#tree.placing .ornament {
+  pointer-events: none;
+}
